@@ -20,18 +20,20 @@ Common commands:
 Build types (`-b|--build=`):
 - `plain`
 - `debug` (default)
+- `debugv` (custom): emit GC/TLS usage
+- `debugvv` (custom): make compiler verbose
 - `release`
 - `release-debug`
 - `release-nobounds`
-- `unitest`, use `dub test` instead
-- `docs`, build documentation using DDOC
-- `ddox`, build documentation using DDOX
-- `profile`, currently not applicable
-- `profile-gc`, currently not applicable
+- `unitest`: use `dub test` instead
+- `docs`: build documentation using DDOC
+- `ddox`: build documentation using DDOX
+- `profile`: currently not applicable
+- `profile-gc`: currently not applicable
 - `cov`
 - `unittest-cov`
 - `syntax`
-- `afl` (custom), requires LDC to be invoked
+- `afl` (custom): requires LDC to be invoked
 
 Configurations (`-c|--config=`):
 - `executable` (default)
