@@ -1,4 +1,4 @@
-## With DUB
+# Using DUB
 
 DUB often comes alongside a D compiler and is the recommended way to build the
 project.
@@ -42,11 +42,19 @@ Configurations (`-c|--config=`):
 **NOTE**: On Windows, DMD and LDC come with the MinGW libraries, and so these
 libraries are used when compiling and linking.
 
-## With make(1)
+## Tests
+
+Apart from `dub test`, there are special build types for certain unittests (with `-b`):
+- `disasm-loop`
+- `sys-setjmp`
+- `term-readline`
+- `utils-argv`
+
+# Using make(1)
 
 Planned.
 
-## Fuzzing with AFL
+# Fuzzing with AFL
 
 In order to preform a fuzz, ldc version 1.0.0 or newer and AFL 2.50 or newer
 are required, additionally the LLVM version that ldc and the library
@@ -65,7 +73,7 @@ After that, to fuzz, simply run
 `afl-fuzz -i testcases -o findings ./alicedbg --DRT-trapExceptions=0 <OPTIONS> @@`
 where `<OPTIONS>` are the various alicedbg options you wish to test with.
 
-## Fuzzing with zzuf
+# Fuzzing with zzuf
 
 zzuf is a transparent application input fuzzer (source: man page). zzuf
 remains a good tool for its deterministic behavior.
@@ -87,21 +95,16 @@ Recommended options
 | `-r` | 0.10 (higher produces irrelevant instructions) |
 | `-s` | $RANDOM (be sure to save it) |
 
-## Profile builds (`-b profile`)
+# Profile builds (`-b profile`)
 
-Profiling depends on special functions from druntime and D's main function (not
-the main function externed as C), therefore making D's embedded profiling
-feature unavailable to profile alicedbg internals.
+The profile builds are GC-dependant and thus not supported.
 
-For the time being, you will have to use existing profiling tools (ltrace,
-strace, gdb, lldb, etc.). alicedbg's profiling feature (operation mode, not a
-build type) is planned.
-
-## Generating headers
+# Generating headers
 
 Currently, D compilers are not the best suited to generate "headers" (.di,
 D Import files), so there are some manual tweaks to do.
 
 1. Generate headers: `dub build -b headers`
-2. Navigate to `dinclude`: `cat * > adbg.di` (Windows: `type * > adbg.di`)
-3. Match and remove: `module.+\n|//.+\n|.+import adbg.+\n|import adbg.+\n`
+2. Delete non-library files: `main.d`, `cmd.d`, `tui.d`, `json.d`, `common.d`, `loop.d`
+3. Navigate to `dinclude`: `cat * > adbg.di` (Windows: `type * > adbg.di`)
+4. Match and remove: `module.+\n|//.+\n|.+import adbg.+\n|import adbg.+\n`

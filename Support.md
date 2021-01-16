@@ -1,14 +1,23 @@
-## Debugger Support
+# Debugger
 
-| Platform | OS | CRT | Debugging core |
-|---|---|---|:-:|
-| x86 | Windows 7 and up | Microsoft | ✔️ (+WOW64), still WIP |
-| | Linux | Glibc | WIP |
-| | Linux | Musl | WIP |
-| ARM | Windows 10 | Microsoft | Planned |
-| | Linux | Glibc | Planned |
+| Platform | OS | Version | CRT | Version | Debugger | Notes |
+|---|---|---|---|---|---|---|
+| x86 | Windows | 7-10 | Microsoft | msvcrt 9.0+ | ✔️ | |
+|     | macOS   | 10.9-11.0 | Apple | | | |
+|     | Linux   | 4.0+ | Glibc | 2.10+ | | |
+|     | Linux   | 4.0+ | Musl | | | |
+|     | FreeBSD | | BSD libc | | | | |
+|     | NetBSD  | | BSD libc | | | |
+|     | OpenBSD | | BSD libc | | | |
+| AMD64 | Windows | 7-10 | Microsoft | msvcrt 9.0+ | ✔️ | +WoW64 |
+|       | macOS | 10.9-11.0 | Apple | | | |
+|       | Linux | 4.0+ | Glibc | 2.10+ | ✔️ | |
+|       | Linux | 4.0+ | Musl | | ~✔️ | Funky |
+|       | FreeBSD | | BSD libc | | | |
+|       | NetBSD | | BSD libc | | | |
+|       | OpenBSD | | BSD libc | | | |
 
-## Disassembler Support
+# Disassembler
 
 | Platform | Extensions | Notes |
 |---|---|---|
@@ -21,7 +30,7 @@
 | webasm | | Planned |
 | msil/cil | | Planned |
 
-## Object Dump Support
+# Object Dumper
 
 | Type | ~% | Extensions | Notes |
 |---|---|---|---|
