@@ -20,4 +20,4 @@ Which features the exception counter, process ID, thread ID, short exception
 messsage, OS-specific code, memory location, a brief disassembly (when
 available), and register list (when available).
 
-The loop UI is best used to quickly what particular 
+The loop UI is best used to quickly identify errors.
