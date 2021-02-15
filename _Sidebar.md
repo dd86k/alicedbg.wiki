@@ -6,7 +6,7 @@
 
 ## Usage
 
-- [Command line](Usage)
+- [Manual](Manual)
 - [Loop UI](LoopUI)
 - [Command UI](CmdUI)
 - [Text UI](TextUI)

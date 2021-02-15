@@ -1,3 +1,10 @@
 Welcome to the alicedbg wiki!
 
 You can select a topic on the sidebar.
+
+# About
+
+alicedbg aims to become a simple cross-platform debugger, dumper, and
+application tracer.
+
+For more information, visit the [FAQ](FAQ).

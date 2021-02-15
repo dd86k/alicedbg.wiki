@@ -1,7 +1,15 @@
+# Prerequisites
+
+- A D compiler
+  - DMD >=2.068.1
+  - LDC >=0.17.1
+  - GDC >=6.0
+- (Optional, but recommended) DUB >=1.11 
+
 # Using DUB
 
 DUB often comes alongside a D compiler and is the recommended way to build the
-project.
+project. Otherwise it can be installed manually.
 
 A compiler can be chosen with the `--compiler=` option. DMD, GDC, and LDC
 support are on an best-effort basis.
@@ -10,7 +18,7 @@ Do note that the `betterC` mode is activated for normal builds and
 documentation. Unittesting (and the rest) uses the druntime library so any
 Phobos functions may be used.
 
-Usage: `dub COMMAND [-b TYPE] [-c CONFIG] [--compiler={dmd|gdc|ldc2}]`
+Usage: `dub COMMAND [-b|--build BUILDTYPE] [-c|--config CONFIG] [--compiler=COMPILER]`
 
 Common commands:
 - `run` (default): build and run
@@ -19,48 +27,54 @@ Common commands:
 
 Build types (`-b|--build=`):
 - `plain`
-- `debug` (default)
-- `debugv` (custom): emit GC/TLS usage
-- `debugvv` (custom): make compiler verbose
-- `release`
-- `release-debug`
+- `debug`: The default build type
+- `debugv`: Emit GC/TLS usage
+- `debugv0`: Emit GC/TLS usage, aimed for old compilers
+- `debugvv`: Make the compiler verbose
+- `release`: Release build with boundchecking
+- `release-debug`: TODO
 - `release-nobounds`
-- `unitest`: use `dub test` instead
-- `docs`: build documentation using DDOC
-- `ddox`: build documentation using DDOX
-- `profile`: currently not applicable
-- `profile-gc`: currently not applicable
-- `cov`
-- `unittest-cov`
-- `syntax`
-- `afl` (custom): requires LDC to be invoked
+- `unitest`: Use `dub test` instead
+- `docs`: Build documentation using DDOC
+- `ddox`: Build documentation using DDOX
+- `cov`: TODO
+- `unittest-cov`: TODO
+- `syntax`: Can be use to perform manual linting
+- `afl` (custom): Requires LDC to be invoked
 
 Configurations (`-c|--config=`):
 - `executable` (default)
 - `library`
 
-**NOTE**: On Windows, DMD and LDC come with the MinGW libraries, and so these
-libraries are used when compiling and linking.
+Compilers:
+- `dmd`
+- `gdc`
+- `ldc2`
 
 ## Tests
 
-Apart from `dub test`, there are special build types for certain unittests (with `-b`):
+While most unittests, tested using `dub test`, are within the library source,
+there exist extra build types to test specific modules. These have to be used
+alongside the test DUB command: `dub test -b BUILDTYPE`
+
+Unittest build types:
 - `disasm-loop`
-- `sys-setjmp`
-- `term-readline`
-- `utils-argv`
+- `setjmp`
+- `readline`
+- `expand`
 
-# Using make(1)
+## Notes
 
-Planned.
+### Windows, D, and MSVC
 
-# Notes
+On Windows, DMD and LDC binaries come with the MinGW libraries, which are
+likely to interfere if a MSVC-compiled library is used in the linking phase.
 
-## Profile builds (`-b profile`)
+### Profile builds (`-b profile`)
 
 The profile builds are GC-dependant and thus not supported.
 
-## Generating D headers
+### Generating D headers
 
 Currently, D compilers are not the best suited to generate "headers" (.di,
 D Import files), so there are some manual tweaks to do.
@@ -69,3 +83,7 @@ D Import files), so there are some manual tweaks to do.
 2. Delete non-library files: `main.d`, `cmd.d`, `tui.d`, `json.d`, `common.d`, `loop.d`
 3. Navigate to `dinclude`: `cat * > adbg.di` (Windows: `type * > adbg.di`)
 4. Match and remove (js regex): `module.+\n|//.+\n|.+import adbg.+\n|import adbg.+\n`
+
+# Using make(1)
+
+Planned.
