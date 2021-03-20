@@ -5,7 +5,7 @@ alicedbg — Debugger
 # SYPNOSYS
 
 ```
-  alicedbg {--pid ID|--file FILE|--dump FILE} [OPTIONS]
+  alicedbg {--pid ID|[--file] FILE|--dump FILE} [OPTIONS]
   alicedbg {-h|--help|--version|--license}
 ```
 

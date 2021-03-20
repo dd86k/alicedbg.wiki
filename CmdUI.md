@@ -1,1 +1,1 @@
-The command interpreter is currently in development, and is currently not ready for use.
+The command interpreter is currently in development.

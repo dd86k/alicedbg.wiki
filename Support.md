@@ -12,7 +12,7 @@
 | AMD64 | Windows | 7-10 | Microsoft | msvcrt 9.0+ | ✔️ | +WoW64 |
 |       | macOS | 10.9-11.0 | Apple | | | |
 |       | Linux | 4.0+ | Glibc | 2.10+ | ✔️ | |
-|       | Linux | 4.0+ | Musl | | ~✔️ | Funky |
+|       | Linux | 4.0+ | Musl | | ~✔️ | _Mostly_ works |
 |       | FreeBSD | | BSD libc | | | |
 |       | NetBSD | | BSD libc | | | |
 |       | OpenBSD | | BSD libc | | | |

@@ -3,8 +3,8 @@
 - A D compiler
   - DMD >=2.068.1
   - LDC >=0.17.1
-  - GDC >=6.0
-- (Optional, but recommended) DUB >=1.11 
+  - GDC >=8.4.0
+- (Optional, recommended) DUB >=0.9.24
 
 # Using DUB
 
@@ -55,7 +55,7 @@ Compilers:
 
 While most unittests, tested using `dub test`, are within the library source,
 there exist extra build types to test specific modules. These have to be used
-alongside the test DUB command: `dub test -b BUILDTYPE`
+alongside the test DUB command: `dub test -b BUILDTYPE`.
 
 Unittest build types:
 - `disasm-loop`

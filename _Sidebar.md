@@ -1,6 +1,6 @@
 ## Introduction
 
-- [Introduction](Home)
+- [Home](Home)
 - [FAQ](FAQ)
 - [Support](Support)
 
@@ -15,3 +15,4 @@
 
 - [Compiling](Compiling)
 - [Fuzzing](Fuzzing)
+- [Releases](Release)
