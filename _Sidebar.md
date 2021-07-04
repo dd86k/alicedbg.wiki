@@ -13,6 +13,6 @@
 
 ## Development
 
-- [Compiling|Compiling]]
-- [Fuzzing|Fuzzing]]
-- [Releases|Release]]
+- [[Compiling|Compiling]]
+- [[Fuzzing|Fuzzing]]
+- [[Releases|Release]]
