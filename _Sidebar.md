@@ -1,18 +1,18 @@
 ## Introduction
 
-- [Home](Home)
-- [FAQ](FAQ)
-- [Support](Support)
+- [[Home|Home]]
+- [[FAQ|FAQ]]
+- [[Support|Support]]
 
 ## Usage
 
-- [Manual](Manual)
-- [Loop UI](LoopUI)
-- [Command UI](CmdUI)
-- [Text UI](TextUI)
+- [[Manual|Manual]]
+- [[Loop UI|LoopUI]]
+- [[Command UI|CmdUI]]
+- [[Text UI|TextUI]]
 
 ## Development
 
-- [Compiling](Compiling)
-- [Fuzzing](Fuzzing)
-- [Releases](Release)
+- [Compiling|Compiling]]
+- [Fuzzing|Fuzzing]]
+- [Releases|Release]]
