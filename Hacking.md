@@ -21,60 +21,56 @@ Phobos functions may be used.
 Usage: `dub COMMAND [-b|--build BUILDTYPE] [-c|--config CONFIG] [--compiler=COMPILER]`
 
 Common commands:
-- `run` (default): build and run
-- `build`
-- `test`: run unittests
+- `run` (default): Build project and run it.
+- `build`: Compile and link project.
+- `test`: Compile and run unittests.
 
-Build types (`-b|--build=`):
-- `plain`
-- `debug`: The default build type
-- `debugv`: Emit GC/TLS usage
-- `debugv0`: Emit GC/TLS usage, aimed for old compilers
-- `debugvv`: Make the compiler verbose
-- `release`: Release build with boundchecking
-- `release-debug`: TODO
-- `release-nobounds`
-- `unitest`: Use `dub test` instead
+Defined build types (`-b|--build=`):
+- `plain`: No debug information is added, and no optimization is performed.
+- `debug`: The default build type.
+- `debugv`: Emit GC/TLS usage.
+- `debugv0`: Like `debugv`, but aimed for older compilers.
+- `debugvv`: Make the compiler verbose.
+- `release`: Release build with boundchecking.
+- `release-nobounds`: Release build without boundchecking.
 - `docs`: Build documentation using DDOC
 - `ddox`: Build documentation using DDOX
-- `cov`: TODO
-- `unittest-cov`: TODO
-- `syntax`: Can be use to perform manual linting
-- `afl` (custom): Requires LDC to be invoked
+- `syntax`: Can be use to perform manual linting. Does not emit compilation objects.
 
 Configurations (`-c|--config=`):
 - `executable` (default)
-- `library`
+- `library` (default when imported via DUB to your project)
 
-Compilers:
+Compilers (`--compiler=`):
 - `dmd`
 - `gdc`
 - `ldc2`
 
-## Tests
+# Architecture
 
-While most unittests, tested using `dub test`, are within the library source,
-there exist extra build types to test specific modules. These have to be used
-alongside the test DUB command: `dub test -b BUILDTYPE`.
+TODO
 
-Unittest build types:
-- `disasm-loop`
+# Tests
+
+Most unittests are tested using `dub text`.
+
+However, because some tests require user input, or are prone to crashing,
+some tests are defined externally.
+
+These tests can be invoked using `dub text -b BUILDTEST`.
+
+Defined dedicated test types:
 - `setjmp`
+- `readkey`
 - `readline`
-- `expand`
 
-## Notes
+# Notes
 
-### Windows, D, and MSVC
-
-On Windows, DMD and LDC binaries come with the MinGW libraries, which are
-likely to interfere if a MSVC-compiled library is used in the linking phase.
-
-### Profile builds (`-b profile`)
+## Profile builds (`-b profile`)
 
 The profile builds are GC-dependant and thus not supported.
 
-### Generating D headers
+## Generating D headers
 
 Currently, D compilers are not the best suited to generate "headers" (.di,
 D Import files), so there are some manual tweaks to do.
@@ -83,7 +79,3 @@ D Import files), so there are some manual tweaks to do.
 2. Delete non-library files: `main.d`, `cmd.d`, `tui.d`, `json.d`, `common.d`, `loop.d`
 3. Navigate to `dinclude`: `cat * > adbg.di` (Windows: `type * > adbg.di`)
 4. Match and remove (js regex): `module.+\n|//.+\n|.+import adbg.+\n|import adbg.+\n`
-
-# Using make(1)
-
-Planned.

@@ -1,43 +1,15 @@
-# Debugger
+# Platforms
 
-| Platform | OS | Version | CRT | Version | Debugger | Notes |
-|---|---|---|---|---|---|---|
-| x86 | Windows | 7-10 | Microsoft | msvcrt 9.0+ | ✔️ | |
-|     | macOS   | 10.9-11.0 | Apple | | | |
-|     | Linux   | 4.0+ | Glibc | 2.10+ | | |
-|     | Linux   | 4.0+ | Musl | | | |
-|     | FreeBSD | | BSD libc | | | | |
-|     | NetBSD  | | BSD libc | | | |
-|     | OpenBSD | | BSD libc | | | |
-| AMD64 | Windows | 7-10 | Microsoft | msvcrt 9.0+ | ✔️ | +WoW64 |
-|       | macOS | 10.9-11.0 | Apple | | | |
-|       | Linux | 4.0+ | Glibc | 2.10+ | ✔️ | |
-|       | Linux | 4.0+ | Musl | | ~✔️ | _Mostly_ works |
-|       | FreeBSD | | BSD libc | | | |
-|       | NetBSD | | BSD libc | | | |
-|       | OpenBSD | | BSD libc | | | |
+| Platform (machine triplet) | Tier | OS Versions | CRT Versions | Notes |
+|---|---|---|---|---|
+| x86-windows-msvcrt | A | 7 to 10 | 13.0 and up | |
+| x86-linux-glibc | A | 4.0 and later | 2.10 and up | |
+| x86-linux-musl | A | 4.0 and later | 1.2.2 and up | Has debugger irregularities |
+| x86_64-windows-msvcrt | A | 7 and up | 13.0 and up | Supports WoW64 |
+| x86_64-linux-glibc | A | 4.0 and later | 2.10 and up | |
+| x86_64-linux-musl | A | 4.0 and later | 1.2.2 and up | Has debugger irregularities |
 
-# Disassembler
-
-| Platform | Extensions | Notes |
-|---|---|---|
-| x86 | x87, MMX, SSE (2/3/4.1/4.2/4a), AES, SHA, VMX, SVM 1.0, SMX, TSX (RTM), WAITPKG, AVX, AVX2 | Mostly done, still WIP (~70%) |
-| arm-t32 | | Planned |
-| arm-a32 | | Planned |
-| arm-a64 | | Planned |
-| risc-v | RVC 2.0, RV32I 2.1 | Only rv32 so far, not ready (~2%) |
-| power | | Planned |
-| webasm | | Planned |
-| msil/cil | | Planned |
-
-# Object Dumper
-
-| Type | ~% | Extensions | Notes |
-|---|---|---|---|
-| Binary | 50 | | Far from perfect | 
-| MZ | 0 | | |
-| LE | 0 | | |
-| NE | 0 | | |
-| PE | 15 | PE32-ROM, PE32, PE32+ | |
-| ELF | 0 | | |
-| Mach-O | 0 | | |
+Support tiers:
+- A: Officially tested with release builds available.
+- B: Officially tested, community packages may be available.
+- C: Community effort.

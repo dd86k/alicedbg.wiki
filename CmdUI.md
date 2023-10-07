@@ -1,1 +1,0 @@
-The command interpreter is currently in development.

@@ -1,26 +1,25 @@
 # Why?
 
-I've always wanted to make a debugger ever since my debut with Visual Studio 2010.
+Because I've always wanted to create one.
 
-Don't get me wrong, GDB and LLDB are awesome debuggers, but are a little
-lacking in terms of the experience.
-
-Most debuggers that do provide a nice interface are Windows-only.
-
-The project being in [D](https://dlang.org), I also plan to do an "in-source"
-"self-debugger" like [Delve (Go)](https://github.com/go-delve/delve).
+Don't get me wrong, there are already amazing debuggers out there, including
+GDB, LLDB, and many other GUI ones, so why not my own?
 
 Furthermore, making this project allowed me to learn more about varying
-aspects of software and system engineering.
+aspects of software engineering and architecture.
 
 # Why D?
 
-I love the D programming language for so many reason I could go on forever
-talking about it, so I'll just say that I love it for its practical approach
-and technical reasons. It gets the job well done, despite its flaws.
+This project is written in the [D programming langauge](https://dlang.org) simply
+because, despite its flaws, I love it, coming from a .NET background in 2016.
 
 # What about the Garbage Collector?
 
-The project is entirely compiled in the BetterC mode, so no druntime and no GC.
-The functions are also marked with a C extern so that hopefully C programs (or
-others) use its functions as a library (static or dynamically).
+This project is compiled under a subset mode called BetterC, telling the
+compiler not to including the D runtime, which includes the GC.
+
+It has a focus on machine time.
+
+# Is it useful?
+
+Come back in a few versions, and maybe it will.

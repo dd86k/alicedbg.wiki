@@ -1,1 +1,0 @@
-The text UI is currently in development, and is currently not ready for use.

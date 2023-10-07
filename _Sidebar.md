@@ -2,17 +2,15 @@
 
 - [[Home|Home]]
 - [[FAQ|FAQ]]
+- [[Features|Features]]
 - [[Support|Support]]
 
 ## Usage
 
 - [[Manual|Manual]]
-- [[Loop UI|LoopUI]]
-- [[Command UI|CmdUI]]
-- [[Text UI|TextUI]]
+- [[Shell|Shell]]
+- [[Library|Library]]
 
 ## Development
 
-- [[Compiling|Compiling]]
-- [[Fuzzing|Fuzzing]]
-- [[Releases|Release]]
+- [[Hacking|Hacking]]
