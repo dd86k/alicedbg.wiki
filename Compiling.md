@@ -46,10 +46,6 @@ Compilers (`--compiler=`):
 - `gdc`
 - `ldc2`
 
-# Architecture
-
-TODO
-
 # Tests
 
 Most unittests are tested using `dub text`.

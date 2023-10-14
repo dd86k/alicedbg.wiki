@@ -2,20 +2,18 @@
 
 alicedbg — Debugger
 
-# SYPNOSYS
+# SYNOPSIS
 
 ```
-  alicedbg PATH
-  alicedbg --pid ID
-  alicedbg --dump PATH
-  alicedbg {-h|--help}
-  alicedbg {--version|--ver}
-  alicedbg --license
+  alicedbg FILE
+  alicedbg --attach-pid ID
+  alicedbg --dump FILE
+  alicedbg {-h|--help|--version|--ver|--license}
 ```
 
 # DESCRIPTION
 
-Currently a simple debugger.
+alicedbg is a debugger, memory scanner, and object dumper.
 
 TODO: Redo options
 

@@ -7,10 +7,11 @@
 
 ## Usage
 
-- [[Manual|Manual]]
-- [[Shell|Shell]]
+- [[Command-line|Manual]]
+- [[Debugger Shell|Shell]]
 - [[Library|Library]]
 
 ## Development
 
-- [[Hacking|Hacking]]
+- [[Compiling|Compiling]]
+- [[Architecture|Architecture]]
