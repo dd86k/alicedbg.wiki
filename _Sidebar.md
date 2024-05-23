@@ -6,7 +6,8 @@
 
 ## Usage
 
-- [[Command-line|Manual]]
+- [[Debugger|DebuggerManual]]
+- [[Dumper|DumperManual]]
 
 ## Development
 

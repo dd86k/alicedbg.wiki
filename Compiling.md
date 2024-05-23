@@ -31,21 +31,25 @@ Important build types (`-b|--build=`):
 - `debugv`: Emit GC/TLS usage.
 - `release`: Release build with boundchecking.
 - `release-nobounds`: Release build without boundchecking.
-- `docs`: Build documentation using DDOC
-- `ddox`: Build documentation using DDOX
+- `docs`: Build documentation using DDOC.
+- `ddox`: Build documentation using DDOX.
 
 Configurations (`-c|--config=`):
-- `executable` (default)
-- `library` (when creating libraries)
+- `debugger` (default): This builds the debugger.
+- `dumper`: This build the dumper.
+- `simple`: This builds the simple example.
+- `library`: This builds a static library (.a/.lib).
+- `shared`: This builds a shared object (.so/.dll).
 
 Compilers (`--compiler=`):
-- `dmd`
-- `gdc`
-- `ldc2`
+- `dmd`: DigitalMars D compiler.
+- `gdc`: GNU D Compiler.
+- `ldc2`: LLVM D Compiler.
 
 ## Tests
 
-Most unittests are tested using `dub test`.
+Using `dub test` will run unittests for the `library` configuration
+by default.
 
 ## Notes
 

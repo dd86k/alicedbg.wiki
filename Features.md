@@ -29,16 +29,17 @@ Disassembler features are provided by the Capstone library.
 # Object/Symbol Server
 
 Dumper supports:
-- MZ images: header, relocations, disassembly
-- NE images: header
-- LX/LE images: header
-- PE32: header, exports, imports, sections, debug, disassembly
-- PDB 2.0: header
-- PDB 7.0: header, stream info
-- Minidump: header
-- Memory crash dumps: header
-- Mach-O: header
-- ELF: header, sections, disassembly
-- COFF: header
-- COFF library archive: header
-- MS-COFF (anonymous objects): header
+- UNIX Archives (ar): Headers
+- COFF: Header
+- ELF: Header, Program Headers (coredump: x86-64), Sections, Dynamic Symbols, Disassembly
+- LX: Header
+- Mach-O: Header and load commands, Fat Header
+- Memory Dump (dmp): Header
+- Minidump (mdmp): Header
+- MSCOFF (anon obj): Header
+- MZ: Header, Relocations
+- NE: Header
+- OMF: Library Header
+- PDB 2.0: Header
+- PDB 7.0: Header, Stream Info
+- PE: Header, Sections, Exports, Imports, Debug, Disassembly
