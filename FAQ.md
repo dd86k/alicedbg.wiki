@@ -8,18 +8,20 @@ GDB, LLDB, and many other GUI ones, so why not my own?
 Furthermore, making this project allowed me to learn more about varying
 aspects of software engineering and software architecture.
 
-# Why D?
+# Why in D?
 
-This project is written in the [D programming language](https://dlang.org) simply
-because, despite its flaws, I love it, coming from a .NET background in 2016.
+Despite its flaws, coming from a .NET background in 2016, I love it.
 
-# What about the Garbage Collector?
+To me, D is really what C and C++ should have become.
+
+# Why use BetterC?
 
 Because this is a highly technical project, the betterC mode is used to compile
-the entirety of the project, thus excluding the Phobos library, D runtime, and its GC.
+the entirety of the project, thus excluding the Phobos library, the Druntime, and its GC.
 
-They are used for unittesting and other similar faculties.
+This also helps portability where Phobos may bring issues (missing bindings, unsupported
+platform, etc.) and memory constraints.
 
-# Is it useful?
+# What can it do?
 
-Come back in a few versions, and maybe it will.
+See [its features here](Features)!

@@ -1,45 +1,43 @@
 # Debugger
 
-The core of the project.
+Platforms: Windows (MSVC, WoW64), Linux (Glibc, Musl, Bionic), FreeBSD
 
-Debugger features:
-- Process management: Spawn, attach, detach.
-- Debugger: Continue, step instruction, kill.
-- Self: Check if debugged, debugger break.
-- Thread context: Read context.
-- Exception handling: Read exceptions.
-- Memory management: Read and write memory, get memory maps, primitive memory scanner.
+Features:
+- Debugger: Spawn, Attach, Detach, Wait, Continue, Step Instruction.
+- Thread: Get context.
 
-Platforms:
-- x86-64
-  - Windows (supports WoW64)
-    - msvcrt
-  - Linux
-    - glibc, musl
-- x86
-  - Windows
-    - msvcrt
-  - Linux
-    - glibc, musl
-
-# Disassembler
-
-Disassembler features are provided by the Capstone library.
+Some features may be unavailable for some platforms.
 
 # Object/Symbol Server
 
-Dumper supports:
-- UNIX Archives (ar): Headers
-- COFF: Header
-- ELF: Header, Program Headers (coredump: x86-64), Sections, Dynamic Symbols, Disassembly
-- LX: Header
-- Mach-O: Header and load commands, Fat Header
-- Memory Dump (dmp): Header
-- Minidump (mdmp): Header
-- MSCOFF (anon obj): Header
-- MZ: Header, Relocations
-- NE: Header
-- OMF: Library Header
-- PDB 2.0: Header
-- PDB 7.0: Header, Stream Info
-- PE: Header, Sections, Exports, Imports, Debug, Disassembly
+| Format | Elements |
+|---|---|
+| UNIX Archive | Headers |
+| COFF | Header |
+| ELF | Header, Program headers (coredump: x86-64), Sections, Dynamic Symbols |
+| LX | Header |
+| Mach-O | Header, Load commands, Fat Header, Segments, Sections |
+| Memory Dump | Header (32 and 64 bit) |
+| Minidump | Header |
+| MZ | Header, Relocations |
+| NE | Header |
+| OMF | Library Header, Object Headers |
+| PDB 2.0 | Header |
+| PDB 7.0 | Header, Stream Info (7.0) |
+| PE | Headers, Sections, Exports, Imports, Debug |
+
+Objects where disassembly on executable sections is available:
+- ELF
+- MZ
+- PE
+
+# Disassembler
+
+- x86 (16, 32, and 64 bit)
+- Arm (thumb, thumb32, aarch32, aarch64)
+- Power (32, 64 bit)
+
+Disassembler features are provided by the Capstone library where it is
+available.
+
+Support for static builds is planned.

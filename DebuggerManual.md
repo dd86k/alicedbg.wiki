@@ -1,29 +1,38 @@
 # NAME
 
-alicedbg — Debugger
+alicedbg — Debugger shell
 
 # SYNOPSIS
 
 ```
   alicedbg
   alicedbg FILE
-  alicedbg --attach PID
+  alicedbg --attach=PID
   alicedbg {-h|--help|--version|--ver|--license}
 ```
 
 # DESCRIPTION
 
-alicedbg is a debugger and memory scanner.
+Alicedbg is a debugger.
 
-The default mode of operation is the debugger shell.
+Invoking it without parameters starts the debugger shell. Giving a FILE will
+make the debugger spawn the executable, and giving a PID will make the debugger
+attach itself to the live process, before entering the shell.
 
-When given FILE, FILE is a file path to an executable, that will be loaded by
-the debugger. Otherwise, if given a Process ID with the `--attach` option, the
-debugger attempts to attach to the given PID.
+By default, when no FILE or PID is given, the shell is invoked into a new
+empty environment.
+
+Currently, the debugger does not feature many options. It is still possible
+to catch exceptions and disassemble instructions in-memory.
+
+For a list of commands when in the shell, use command `help`.
+
+Alicedbg relies on Capstone for disassembly. Capstone has to be installed
+on the system as a shared object library for the feature to be available.
 
 # AUTHOR
 
-dd86k <dd@dax.moe>
+[dd86k](https://github.com/dd86) <dd@dax.moe>
 
 # HISTORY
 

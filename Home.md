@@ -2,7 +2,7 @@ Welcome to the alicedbg wiki!
 
 You can select a topic on the sidebar.
 
-This wiki is written for alicedbg 0.4.
+This wiki is written for alicedbg 0.5.
 
 # About
 
